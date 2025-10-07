@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>바둑 치수 앱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>바둑 치수 관리</h1>
+    </header>
+
+    <main class="container">
+        <section class="card" id="profile-section">
+            <h2>내 프로필</h2>
+            <div class="profile">
+                <div class="profile-photo">
+                    <img id="photoPreview" alt="프로필 사진 미리보기" />
+                    <label class="button">
+                        사진 업로드
+                        <input id="photoInput" type="file" accept="image/*" hidden>
+                    </label>
+                </div>
+                <div class="profile-fields">
+                    <label class="field">
+                        <span>이름</span>
+                        <input id="myName" type="text" placeholder="이름을 입력하세요" />
+                    </label>
+                    <label class="field">
+                        <span>주소 (시/군/구)</span>
+                        <input id="myAddress" type="text" placeholder="예: 서울특별시 강남구" list="addressHints" />
+                        <datalist id="addressHints">
+                            <option value="서울특별시 강남구"></option>
+                            <option value="서울특별시 송파구"></option>
+                            <option value="부산광역시 해운대구"></option>
+                            <option value="대구광역시 수성구"></option>
+                            <option value="인천광역시 연수구"></option>
+                            <option value="광주광역시 서구"></option>
+                            <option value="대전광역시 유성구"></option>
+                            <option value="울산광역시 남구"></option>
+                            <option value="경기도 성남시 분당구"></option>
+                            <option value="제주특별자치도 제주시"></option>
+                        </datalist>
+                    </label>
+                    <label class="field">
+                        <span>바둑 급/단</span>
+                        <input id="myRank" type="text" placeholder="예: 5급, 2단" />
+                    </label>
+                    <div class="actions">
+                        <button id="saveProfile" class="button primary">프로필 저장</button>
+                        <button id="clearProfile" class="button ghost">초기화</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="opponent-lookup-section">
+            <h2>상대방 치수 조회</h2>
+            <div class="lookup">
+                <label class="field">
+                    <span>상대방 이름</span>
+                    <input id="opponentNameInput" type="text" placeholder="상대 이름을 입력하세요" list="opponentHints" />
+                    <datalist id="opponentHints"></datalist>
+                </label>
+                <div class="lookup-result" id="opponentResult">상대방 정보가 여기 표시됩니다</div>
+                <div class="handicap-result" id="handicapResult">대국 치수가 여기 표시됩니다</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <small>프로필은 개인 저장, 상대방 정보는 공유 데이터베이스 사용</small>
+    </footer>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="app.js"></script>
+    <!-- 이미지 압축 품질 향상을 위해 향후 라이브러리 연동 가능 -->
+</body>
+<script>
+// 모바일 주소창 여백 줄이기용
+document.documentElement.style.height = '100%';
+</script>
+</html>
+
+
